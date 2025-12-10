@@ -3,28 +3,7 @@
 #include <vector>
 #include <string>
 
-using namespace std;
-
-// Function #1 - Read lines from a file into a vector
-vector<string> readFile(const string& filename) {
-    vector<string> lines;
-    ifstream file(filename);
-
-    if (!file.is_open()) {
-        cerr << "Error: cannot open file " << filename << endl;
-        return lines;
-    }
-
-    string line;
-    while (getline(file, line)) {
-        lines.push_back(line);
-    }
-
-    file.close();
-
-
-    return lines;
-}
+@@ -14,17 +15,42 @@ vector<string> readFile(const string& filename) {
 
 // Function #2 - displaying strings on the screen
 void printLines(const vector<string>& lines) {
@@ -58,6 +37,9 @@ int main() {
 
     lines = readFile("input.txt");
 
+    // THIS FILLING SIMULATES THE WORK OF readFile()
+    lines = {"Line 1: test", "Line 2: debug", "Line 3: development"};
+
     // Printing lines
     printLines(lines);
 
@@ -65,4 +47,5 @@ int main() {
     writeFile("output.txt", lines);
 
     cout << "Program finished." << endl;
+    return 0;
 }
