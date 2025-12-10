@@ -1,32 +1,26 @@
 #include <iostream>
+#include <fstream>
 #include <vector>
 #include <string>
 
 using namespace std;
 
-// Function #1 - Read lines from a file into a vector
 vector<string> readFile(const string& filename) {
     vector<string> lines;
+    ifstream file(filename);
+
+    if (!file.is_open()) {
+        cerr << "Error: cannot open file " << filename << endl;
+        return lines;
+    }
+
+    string line;
+    while (getline(file, line)) {
+        lines.push_back(line);
+    }
+
+    file.close();
 
 
     return lines;
-}
-
-// Function #2 - displaying strings on the screen
-void printLines(const vector<string>& lines) {
-}
-
-// Function #3 - Writing lines to a file
-void writeFile(const string& filename, const vector<string>& lines) {
-}
-
-int main() {
-    vector<string> lines;
-
-    lines = readFile("input.txt");
-    printLines(lines);
-    writeFile("output.txt", lines);
-
-    cout << "Program finished." << endl;
-    return 0;
 }
